@@ -114,6 +114,13 @@
   ],
   "awards": [
     {
+      "id": "award-nipa-2026",
+      "name": "Open Source SW Industry Merit Commendation (President's Award)",
+      "issuer": "National IT Industry Promotion Agency (NIPA)",
+      "date": "Dec 2026",
+      "description": "Recognized for contributions to the open-source software industry through Apache Airflow and Apache Magpie contributions and community building."
+    },
+    {
       "id": "award-kogas-2022",
       "name": "4th Big Data Startup Competition — Grand Prize, Pre-startup Category",
       "issuer": "Korea Gas Corporation (KOGAS)",

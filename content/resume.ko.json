@@ -114,6 +114,13 @@
   ],
   "awards": [
     {
+      "id": "award-nipa-2026",
+      "name": "공개SW 산업 발전 유공 표창",
+      "issuer": "정보통신산업진흥원(NIPA)",
+      "date": "2026년 12월",
+      "description": "Apache Airflow·Apache Magpie 오픈소스 기여 및 국내 오픈소스 커뮤니티 활성화에 기여한 공로로 원장 표창을 수상했습니다."
+    },
+    {
       "id": "award-kogas-2022",
       "name": "제4회 빅데이터 스타트업 경진대회 — 예비창업자 부문 대상",
       "issuer": "한국가스공사(KOGAS)",
