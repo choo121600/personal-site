@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="plugins-title plugins-desc">
+  <title id="plugins-title">필요한 패밀리만 골라 쓰는 플러그인 구조</title>
+  <desc id="plugins-desc">기본 세트 4개와 선택 패밀리로 구성된 Apache Magpie 플러그인 구조</desc>
+  <defs>
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #172723; }
+      .subtitle { font-size: 11px; font-weight: 400; fill: #63706A; }
+      .panel-title { font-size: 12.5px; font-weight: 700; fill: #172723; }
+      .card-name { font-size: 11.5px; font-weight: 700; fill: #172723; }
+      .card-name-blue { font-size: 11.5px; font-weight: 700; fill: #004AAD; }
+      .card-desc { font-size: 10px; font-weight: 400; fill: #63706A; }
+      .plus-sign { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+      .footer-text { font-size: 11px; font-weight: 500; fill: #172723; }
+    </style>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="640" height="380" rx="16" fill="#FAFAF7" stroke="#E2E5DF" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="font-sans title">필요한 패밀리만 골라 쓰는 플러그인 구조</text>
+  <text x="32" y="57" class="font-sans subtitle">설치된 스킬은 매 턴 컨텍스트를 차지하므로(패밀리당 ~0.2–2.0k 토큰) '전부 설치'를 제공하지 않습니다</text>
+
+  <!-- Left Panel: Base Set -->
+  <rect x="32" y="80" width="248" height="232" rx="12" fill="#F0F2ED" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="48" y="104" class="font-sans panel-title">기본 세트 (항상 설치 · 4개)</text>
+
+  <!-- 4 Stacked Cards -->
+  <rect x="46" y="116" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="133" class="font-sans card-name">magpie-setup</text>
+  <text x="58" y="148" class="font-sans card-desc">격리 환경 구성 · 설치 및 업그레이드</text>
+
+  <rect x="46" y="164" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="181" class="font-sans card-name">magpie-vetted-ops</text>
+  <text x="58" y="196" class="font-sans card-desc">검증된 기본 운영 스킬</text>
+
+  <rect x="46" y="212" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="229" class="font-sans card-name">magpie-agent-guard</text>
+  <text x="58" y="244" class="font-sans card-desc">셸 명령 결정론적 가드</text>
+
+  <rect x="46" y="260" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="277" class="font-sans card-name">magpie-utilities</text>
+  <text x="58" y="292" class="font-sans card-desc">공통 유틸리티 · 저장소 준비</text>
+
+  <!-- Center + Badge -->
+  <circle cx="306" cy="196" r="16" fill="#004AAD" />
+  <text x="306" y="202" text-anchor="middle" class="font-sans plus-sign">+</text>
+
+  <!-- Right Panel: Optional Families -->
+  <rect x="332" y="80" width="276" height="232" rx="12" fill="#FFFFFF" stroke="#9AA39D" stroke-width="1.2" stroke-dasharray="5 4" />
+  <text x="348" y="104" class="font-sans panel-title">선택 패밀리 (필요한 영역만 추가)</text>
+
+  <!-- 2x3 Grid -->
+  <!-- Row 1 -->
+  <rect x="346" y="118" width="120" height="54" rx="8" fill="#E8F0FC" stroke="#004AAD" stroke-width="1.8" />
+  <text x="406" y="140" text-anchor="middle" class="font-sans card-name-blue">Pull requests</text>
+  <text x="406" y="157" text-anchor="middle" class="font-sans card-desc">트리아지 · 리뷰 (예시)</text>
+
+  <rect x="474" y="118" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="534" y="140" text-anchor="middle" class="font-sans card-name">Security reports</text>
+  <text x="534" y="157" text-anchor="middle" class="font-sans card-desc">16단계 보안 · CVE</text>
+
+  <!-- Row 2 -->
+  <rect x="346" y="182" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="406" y="204" text-anchor="middle" class="font-sans card-name">Issues</text>
+  <text x="406" y="221" text-anchor="middle" class="font-sans card-desc">트리아지 · 재현 · 수정</text>
+
+  <rect x="474" y="182" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="534" y="204" text-anchor="middle" class="font-sans card-name">Repo maintenance</text>
+  <text x="534" y="221" text-anchor="middle" class="font-sans card-desc">워크플로 · 취약점 감사</text>
+
+  <!-- Row 3 -->
+  <rect x="346" y="246" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="406" y="268" text-anchor="middle" class="font-sans card-name">Local code review</text>
+  <text x="406" y="285" text-anchor="middle" class="font-sans card-desc">셀프 · 멀티 에이전트 리뷰</text>
+
+  <rect x="474" y="246" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="534" y="268" text-anchor="middle" class="font-sans card-name">Mentoring 외 3종</text>
+  <text x="534" y="285" text-anchor="middle" class="font-sans card-desc">Releases · Skill · Committer</text>
+
+  <!-- Footer Bar -->
+  <rect x="32" y="328" width="576" height="32" rx="8" fill="#F0F2ED" />
+  <text x="320" y="348" text-anchor="middle" class="font-sans footer-text">벤더 중립적 Markdown 스킬 (skills/) · 상용 모델 및 로컬 LLM(Ollama · vLLM) 동등 지원</text>
+</svg>
