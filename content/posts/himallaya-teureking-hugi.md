@@ -1,7 +1,7 @@
 ---
 title: 히말라야 트레킹 후기 (마르디 히말)
 description: '고산병, 별, 그리고 야크랑 화장실을 공유할 뻔한 3박 4일'
-date: '2026-11-08'
+date: '2025-09-28'
 thumbnail: /images/2026/11/himalaya-day4-04.jpg
 category: travel
 ---
