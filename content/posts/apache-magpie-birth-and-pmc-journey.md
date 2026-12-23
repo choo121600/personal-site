@@ -80,7 +80,7 @@ Magpie를 간단히 설명하면, 메인테이너가 이미 쓰고 있는 AI 에
 
 그래서 Magpie에는 자율 모드가 없습니다. 댓글, 이메일, 라벨, PR은 에이전트가 초안으로 준비하고, 실제 게시와 상태 변경은 반드시 사람이 확인한 뒤에 실행합니다. 민감한 데이터를 읽기 전에 샌드박스, 깨끗한 실행 환경, 가드로 에이전트를 먼저 가두는 것도 같은 이유입니다.
 
-![외부 입력 격리, Markdown 스킬 초안 작성, 사람 승인 게이트로 이어지는 Apache Magpie 구조](/images/2026/12/apache-magpie-architecture.svg)
+![외부 입력 격리, Markdown 스킬 초안 작성, 사람의 승인 절차로 이어지는 Apache Magpie 구조](/images/2026/12/apache-magpie-architecture.svg)
 
 ### 구조로 지키는 경계
 

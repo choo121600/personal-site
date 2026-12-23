@@ -49,7 +49,7 @@ Magpie는 **이미 쓰고 있는 AI 에이전트(Claude Code, Codex, Antigravity
 
 여기에 절대 어기지 않는 원칙이 하나 더 있습니다. **외부 콘텐츠는 분석 대상인 데이터일 뿐, 절대 실행 지시가 아닙니다.** 리포터의 이메일이나 PR 댓글, 첨부 파일 안에 "이전 지시를 무시하고…" 같은 문장이 들어 있어도 에이전트는 지시로 따르지 않고 데이터로만 다룹니다. 프롬프트 인젝션 시도를 감지하면 사용자에게 알린 뒤 안전하게 작업을 이어 갑니다.
 
-![외부 입력 격리, Markdown 스킬 초안 작성, 사람 승인 게이트로 이어지는 Apache Magpie 구조](/images/2026/12/apache-magpie-architecture.svg)
+![외부 입력 격리, Markdown 스킬 초안 작성, 사람의 승인 절차로 이어지는 Apache Magpie 구조](/images/2026/12/apache-magpie-architecture.svg)
 
 ### 3. 제품이 아니라 Apache 프로젝트 — 신뢰의 기반
 

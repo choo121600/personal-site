@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">초안은 에이전트가, 결정과 발송은 사람이</title>
-  <desc id="arch-desc">외부 입력 격리, Markdown 스킬 초안 작성, 사람 승인 게이트로 이어지는 Apache Magpie 구조</desc>
+  <desc id="arch-desc">외부 입력 격리, Markdown 스킬 초안 작성, 사람의 승인 절차로 이어지는 Apache Magpie 구조</desc>
   <defs>
     <style>
       .font-sans {
@@ -31,7 +31,7 @@
 
   <!-- Header -->
   <text x="32" y="38" class="font-sans title">초안은 에이전트가, 결정과 발송은 사람이</text>
-  <text x="32" y="57" class="font-sans subtitle">외부 입력은 데이터로만 취급하고, 모든 외부 반영 앞에 사람의 승인 게이트를 둡니다</text>
+  <text x="32" y="57" class="font-sans subtitle">외부 입력은 데이터로만 취급하고, 모든 외부 반영 앞에 사람의 승인 절차를 둡니다</text>
 
   <!-- Tier 1: External Input (DATA ONLY) -->
   <rect x="32" y="76" width="576" height="66" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 4" />
@@ -69,7 +69,7 @@
 
   <!-- Tier 3: Human Approval Gate -->
   <rect x="32" y="304" width="576" height="58" rx="12" fill="#004AAD" />
-  <text x="320" y="328" text-anchor="middle" class="font-sans gate-title">사람의 검토 및 승인 게이트 (자율 모드 없음)</text>
+  <text x="320" y="328" text-anchor="middle" class="font-sans gate-title">사람의 검토 및 승인 단계 (자율 모드 없음)</text>
   <text x="320" y="348" text-anchor="middle" class="font-sans gate-sub">설계 판단 · 코드 리뷰 · 신규 기여자 멘토링은 메인테이너가 직접 결정</text>
 
   <!-- Arrow 3 -> 4 -->

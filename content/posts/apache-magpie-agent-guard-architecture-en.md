@@ -77,7 +77,7 @@ Vendor neutrality doesn't hold just because you write it down in documentation. 
 
 No matter how good AI agents get, they still slip up on rules when focused on a task right in front of them. I'd rather enforce hard boundaries in code than hope a prompt keeps working. Combining `agent-guard` with OS sandboxing and human approval gates is how Magpie keeps raising the bar for using agents you can actually trust.
 
-If you maintain an open-source project and feel buried under issues, PRs, and security reports, give Apache Magpie a try. It plugs right into the AI agent you already use.
+If you maintain an open-source project and want to cut down the repetitive work around issues, PRs, and security reports, give Apache Magpie a try. It plugs right into the AI agent you already use.
 
 - Repository: [apache/magpie](https://github.com/apache/magpie)
 - Docs: [tools/agent-guard/README.md](https://github.com/apache/magpie/blob/main/tools/agent-guard/README.md)
