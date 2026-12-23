@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="516" viewBox="0 0 640 516" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">프롬프트 엔터부터 셸 실행까지: agent-guard 동작 원리</title>
+  <desc id="flow-desc">사용자 프롬프트 입력부터 PreToolUse 훅 가로채기, agent-guard 정책 엔진 파이프라인, 허용/확인 요청/거부 분기까지의 전체 흐름도</desc>
+  <defs>
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #172723; }
+      .subtitle { font-size: 11.5px; font-weight: 400; fill: #63706A; }
+      .badge-text { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
+      .step-title { font-size: 12.5px; font-weight: 700; fill: #172723; }
+      .step-sub { font-size: 10.5px; font-weight: 400; fill: #63706A; }
+      .step-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #4B5563; }
+      .arrow-label { font-size: 10.5px; font-weight: 600; fill: #63706A; }
+      .arrow-label-blue { font-size: 10.5px; font-weight: 700; fill: #004AAD; }
+      .engine-title { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+      .engine-sub { font-size: 11px; font-weight: 400; fill: #DBEAFE; }
+      .chip-title { font-size: 11.5px; font-weight: 700; fill: #172723; }
+      .chip-sub { font-size: 10px; font-weight: 400; fill: #63706A; }
+      .verdict-title { font-size: 13px; font-weight: 700; fill: #172723; }
+      .verdict-line { font-size: 10.5px; font-weight: 400; fill: #374151; }
+    </style>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#63706A" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#004AAD" />
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#FFFFFF" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#DC2626" />
+    </marker>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="640" height="516" rx="16" fill="#FAFAF7" stroke="#E2E5DF" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="font-sans title">프롬프트 엔터부터 셸 실행까지: agent-guard 동작 원리</text>
+  <text x="32" y="57" class="font-sans subtitle">실제 셸이 돌기 직전 PreToolUse 훅이 명령을 가로채고, 결정론적 파이프라인으로 실행 여부를 판정합니다</text>
+
+  <!-- STEP 1 -->
+  <rect x="32" y="74" width="576" height="48" rx="10" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <rect x="44" y="88" width="54" height="20" rx="10" fill="#F0F2ED" />
+  <text x="71" y="102" text-anchor="middle" class="font-sans badge-text" fill="#172723">STEP 1</text>
+  <text x="110" y="96" class="font-sans step-title">사용자 프롬프트 입력 → LLM이 셸 도구 호출 생성</text>
+  <text x="110" y="112" class="step-code">예: Bash / run_command("git commit -m 'fix\n\nCo-Authored-By: ...'")</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="320" y1="122" x2="320" y2="140" stroke="#63706A" stroke-width="1.5" marker-end="url(#arrow-gray)" />
+  <text x="332" y="135" class="font-sans arrow-label">실제 셸 실행 직전 가로채기</text>
+
+  <!-- STEP 2 -->
+  <rect x="32" y="144" width="576" height="48" rx="10" fill="#F0F2ED" stroke="#172723" stroke-width="1.4" />
+  <rect x="44" y="158" width="54" height="20" rx="10" fill="#172723" />
+  <text x="71" y="172" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">STEP 2</text>
+  <text x="110" y="166" class="font-sans step-title">하네스 PreToolUse 훅 발동 → 어댑터가 stdin JSON 파싱</text>
+  <text x="110" y="182" class="step-code">magpie-python -m agent_guard [--claude | --codex | --kiro | ...] 실행</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="320" y1="192" x2="320" y2="210" stroke="#004AAD" stroke-width="1.7" marker-end="url(#arrow-blue)" />
+  <text x="332" y="205" class="font-sans arrow-label-blue">evaluate(command, cwd, can_ask)</text>
+
+  <!-- STEP 3: Engine Pipeline -->
+  <rect x="32" y="214" width="576" height="132" rx="12" fill="#004AAD" />
+  <text x="48" y="238" class="font-sans engine-title">STEP 3 · agent-guard 정책 엔진 파이프라인 (dispatch + vetted_ops_ask)</text>
+  <text x="48" y="256" class="font-sans engine-sub">Python 3.14 표준 라이브러리만 사용 · 일반 명령은 Fast Path로 몇 밀리초 안에 통과</text>
+
+  <!-- Card A -->
+  <rect x="48" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
+  <text x="133" y="290" text-anchor="middle" class="font-sans chip-title">① 셸 명령 분해</text>
+  <text x="133" y="307" text-anchor="middle" class="font-sans chip-sub">&amp;&amp; · 파이프 · $(...) · bash -c</text>
+  <text x="133" y="322" text-anchor="middle" class="font-sans chip-sub">파싱 불가 시 fail-closed</text>
+
+  <!-- White Arrow A -> B -->
+  <line x1="220" y1="301" x2="233" y2="301" stroke="#FFFFFF" stroke-width="1.5" marker-end="url(#arrow-white)" />
+
+  <!-- Card B -->
+  <rect x="235" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
+  <text x="320" y="290" text-anchor="middle" class="font-sans chip-title">② Fast Path 필터</text>
+  <text x="320" y="307" text-anchor="middle" class="font-sans chip-sub">ls · pytest 등 일반 명령은</text>
+  <text x="320" y="322" text-anchor="middle" class="font-sans chip-sub">규칙 검사 없이 즉시 통과</text>
+
+  <!-- White Arrow B -> C -->
+  <line x1="407" y1="301" x2="420" y2="301" stroke="#FFFFFF" stroke-width="1.5" marker-end="url(#arrow-white)" />
+
+  <!-- Card C -->
+  <rect x="422" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
+  <text x="507" y="290" text-anchor="middle" class="font-sans chip-title">③ 내장 + 스킬 가드</text>
+  <text x="507" y="307" text-anchor="middle" class="font-sans chip-sub">commit · push · cloud-cli</text>
+  <text x="507" y="322" text-anchor="middle" class="font-sans chip-sub">mention · mark-ready · CVE</text>
+
+  <!-- Branch Arrows 3 -> 4 -->
+  <line x1="124" y1="346" x2="124" y2="372" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-green)" />
+  <line x1="320" y1="346" x2="320" y2="372" stroke="#D97706" stroke-width="1.7" marker-end="url(#arrow-amber)" />
+  <line x1="516" y1="346" x2="516" y2="372" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arrow-red)" />
+
+  <!-- STEP 4: Verdict Cards -->
+  <!-- ALLOW -->
+  <rect x="32" y="376" width="184" height="114" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" />
+  <rect x="46" y="390" width="54" height="20" rx="10" fill="#059669" />
+  <text x="73" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">ALLOW</text>
+  <text x="46" y="428" class="font-sans verdict-title">셸 명령 실행</text>
+  <text x="46" y="447" class="font-sans verdict-line">exit 0 / 무출력 반환</text>
+  <text x="46" y="463" class="font-sans verdict-line">OS 샌드박스 안에서</text>
+  <text x="46" y="479" class="font-sans verdict-line">실제 명령 실행</text>
+
+  <!-- ASK -->
+  <rect x="228" y="376" width="184" height="114" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <rect x="242" y="390" width="44" height="20" rx="10" fill="#D97706" />
+  <text x="264" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">ASK</text>
+  <text x="242" y="428" class="font-sans verdict-title">사람에게 확인 요청</text>
+  <text x="242" y="447" class="font-sans verdict-line">터미널 승인 프롬프트 표시</text>
+  <text x="242" y="463" class="font-sans verdict-line">미지원 하네스는 deny 후</text>
+  <text x="242" y="479" class="font-sans verdict-line">오버라이드 변수 안내</text>
+
+  <!-- DENY -->
+  <rect x="424" y="376" width="184" height="114" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" />
+  <rect x="438" y="390" width="48" height="20" rx="10" fill="#DC2626" />
+  <text x="462" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">DENY</text>
+  <text x="438" y="428" class="font-sans verdict-title">실행 차단 · 재시도</text>
+  <text x="438" y="447" class="font-sans verdict-line">JSON deny / exit 2 반환</text>
+  <text x="438" y="463" class="font-sans verdict-line">셸은 단 한 번도 안 돔</text>
+  <text x="438" y="479" class="font-sans verdict-line">이유+수정법 → LLM 피드백</text>
+</svg>
