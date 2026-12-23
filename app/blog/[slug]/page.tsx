@@ -1,10 +1,8 @@
-import { notFound } from 'next/navigation'
-import { getPostBySlug, getAllPosts } from '@/lib/posts'
-import { MarkdownRenderer } from '@/components/MarkdownRenderer'
+import { notFound, redirect } from 'next/navigation'
+import { getPostBySlug, getAllPosts, getPostTranslation } from '@/lib/posts'
+import { BlogPostView } from '@/components/BlogPostView'
 import { expandMapLinks } from '@/lib/map-links'
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { categoryLabel } from '@/lib/categories'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -23,7 +21,11 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const baseSlug =
+    slug.endsWith('-en') && getPostBySlug(slug.slice(0, -3))
+      ? slug.slice(0, -3)
+      : slug
+  const post = getPostBySlug(baseSlug)
 
   if (!post) {
     return {
@@ -39,41 +41,29 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
+
+  if (slug.endsWith('-en') && getPostBySlug(slug.slice(0, -3))) {
+    redirect(`/blog/${slug.slice(0, -3)}`)
+  }
+
   const post = getPostBySlug(slug)
 
   if (!post) {
     notFound()
   }
 
+  const enPost = getPostTranslation(slug, 'en')
+  const expandedKo = await expandMapLinks(post.content)
+  const expandedEn = enPost ? await expandMapLinks(enPost.content) : null
+
   return (
-    <article>
-      <header className="mb-8">
-        <h1 className="mb-2 text-2xl font-semibold">{post.title}</h1>
-        {post.description && (
-          <p className="text-zinc-600 dark:text-zinc-400">{post.description}</p>
-        )}
-        <p className="not-prose text-sm text-zinc-500 dark:text-zinc-400">
-          {post.date && (
-            <time>
-              {new Date(post.date).toLocaleDateString('ko-KR', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </time>
-          )}
-          {post.date && post.category && ' · '}
-          {post.category && (
-            <Link
-              href={`/blog/category/${post.category}`}
-              className="underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-zinc-900 dark:decoration-zinc-600 dark:hover:text-zinc-100"
-            >
-              {categoryLabel(post.category)}
-            </Link>
-          )}
-        </p>
-      </header>
-      <MarkdownRenderer content={await expandMapLinks(post.content)} />
-    </article>
+    <BlogPostView
+      post={{ ...post, content: expandedKo }}
+      enPost={
+        enPost && expandedEn !== null
+          ? { ...enPost, content: expandedEn }
+          : null
+      }
+    />
   )
 }

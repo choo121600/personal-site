@@ -334,47 +334,62 @@ export default function HomeClient({
               {ko ? '아직 작성된 포스트가 없습니다.' : 'No posts yet.'}
             </p>
           ) : (
-            latestPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex gap-4 rounded-lg border border-zinc-200 p-3 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
-              >
-                {post.thumbnail && (
-                  <div className="relative aspect-video w-32 flex-shrink-0 overflow-hidden rounded-md sm:w-40">
-                    <Image
-                      src={post.thumbnail}
-                      alt={post.title}
-                      fill
-                      className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 640px) 128px, 160px"
-                    />
+            latestPosts.map((post) => {
+              const title = !ko && post.en ? post.en.title : post.title
+              const description =
+                !ko && post.en ? post.en.description : post.description
+
+              return (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group flex gap-4 rounded-lg border border-zinc-200 p-3 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
+                >
+                  {post.thumbnail && (
+                    <div className="relative aspect-video w-32 flex-shrink-0 overflow-hidden rounded-md sm:w-40">
+                      <Image
+                        src={post.thumbnail}
+                        alt={title}
+                        fill
+                        className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                        sizes="(max-width: 640px) 128px, 160px"
+                      />
+                    </div>
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-col justify-center">
+                    <h4 className="text-base leading-snug font-medium sm:text-lg">
+                      {title}
+                    </h4>
+                    {description && (
+                      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                        {description}
+                      </p>
+                    )}
+                    {(post.date || post.en) && (
+                      <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500">
+                        {post.date && (
+                          <time>
+                            {new Date(post.date).toLocaleDateString(
+                              ko ? 'ko-KR' : 'en-US',
+                              {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                              },
+                            )}
+                          </time>
+                        )}
+                        {post.en && (
+                          <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                            EN
+                          </span>
+                        )}
+                      </p>
+                    )}
                   </div>
-                )}
-                <div className="flex min-w-0 flex-1 flex-col justify-center">
-                  <h4 className="text-base leading-snug font-medium sm:text-lg">
-                    {post.title}
-                  </h4>
-                  {post.description && (
-                    <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-                      {post.description}
-                    </p>
-                  )}
-                  {post.date && (
-                    <time className="mt-1.5 text-xs text-zinc-400 dark:text-zinc-500">
-                      {new Date(post.date).toLocaleDateString(
-                        ko ? 'ko-KR' : 'en-US',
-                        {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                        },
-                      )}
-                    </time>
-                  )}
-                </div>
-              </Link>
-            ))
+                </Link>
+              )
+            })
           )}
         </div>
       </motion.section>

@@ -2,18 +2,18 @@
 import { TextEffect } from '@/components/ui/text-effect'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useLocale } from '@/components/LocaleProvider'
+import { useLocale, useSetLocale } from '@/components/LocaleProvider'
 
 export function Header() {
   const locale = useLocale()
+  const setLocale = useSetLocale()
   const pathname = usePathname()
   const router = useRouter()
   const isResumePath =
     pathname === '/resume' || pathname?.startsWith('/resume/')
 
   function selectLocale(nextLocale: 'ko' | 'en') {
-    document.cookie = `site-locale=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`
-    router.refresh()
+    setLocale(nextLocale)
 
     if (isResumePath) {
       router.push(nextLocale === 'ko' ? '/resume/ko' : '/resume')

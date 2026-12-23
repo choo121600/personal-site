@@ -3,6 +3,8 @@ import path from 'path'
 import matter from 'gray-matter'
 import { isCategory, type CategorySlug } from './categories'
 
+export type PostLocale = 'ko' | 'en'
+
 export interface PostMetadata {
   title: string
   description?: string
@@ -10,6 +12,10 @@ export interface PostMetadata {
   thumbnail?: string
   category?: CategorySlug
   slug: string
+  en?: {
+    title: string
+    description?: string
+  }
 }
 
 export interface Post extends PostMetadata {
@@ -50,23 +56,47 @@ export function ensurePostsDirectory() {
 }
 
 // 모든 포스트 목록 가져오기
-export function getAllPosts(): PostMetadata[] {
+export function getAllPosts(options?: {
+  includeTranslations?: boolean
+}): PostMetadata[] {
   ensurePostsDirectory()
 
   if (!fs.existsSync(postsDirectory)) {
     return []
   }
 
-  const fileNames = fs.readdirSync(postsDirectory)
-  const allPostsData = fileNames
+  const fileNames = fs
+    .readdirSync(postsDirectory)
     .filter((name) => name.endsWith('.md') || name.endsWith('.mdx'))
-    .map((fileName) => {
-      const slug = fileName.replace(/\.(md|mdx)$/, '')
+  const slugs = fileNames.map((fileName) => fileName.replace(/\.(md|mdx)$/, ''))
+  const slugSet = new Set(slugs)
+  const includeTranslations = options?.includeTranslations ?? false
+
+  const allPostsData = slugs
+    .filter(
+      (slug) =>
+        includeTranslations ||
+        !(slug.endsWith('-en') && slugSet.has(slug.slice(0, -3))),
+    )
+    .map((slug) => {
       const fullPath = path.join(postsDirectory, `${slug}.md`)
       const fileContents = fs.readFileSync(fullPath, 'utf8')
       const { data } = matter(fileContents)
+      const metadata: PostMetadata & { date: string } = toMetadata(slug, data)
 
-      return toMetadata(slug, data)
+      if (!includeTranslations && slugSet.has(`${slug}-en`)) {
+        const enPath = path.join(postsDirectory, `${slug}-en.md`)
+        if (fs.existsSync(enPath)) {
+          const enContents = fs.readFileSync(enPath, 'utf8')
+          const { data: enData } = matter(enContents)
+          metadata.en = {
+            title: (enData.title as string) || metadata.title,
+            description: (enData.description as string) || '',
+          }
+        }
+      }
+
+      return metadata
     })
     .sort((a, b) => {
       if (a.date < b.date) {
@@ -77,6 +107,36 @@ export function getAllPosts(): PostMetadata[] {
     })
 
   return allPostsData
+}
+
+// 특정 언어 버전 포스트 가져오기
+export function getPostTranslation(
+  slug: string,
+  locale: PostLocale,
+): Post | null {
+  if (locale === 'ko') {
+    return getPostBySlug(slug)
+  }
+
+  ensurePostsDirectory()
+
+  const enPath = path.join(postsDirectory, `${slug}-en.md`)
+  if (!fs.existsSync(enPath)) {
+    return null
+  }
+
+  const basePost = getPostBySlug(slug)
+  const fileContents = fs.readFileSync(enPath, 'utf8')
+  const { data, content } = matter(fileContents)
+  const meta = toMetadata(slug, data)
+
+  return {
+    ...meta,
+    date: meta.date || basePost?.date || '',
+    thumbnail: meta.thumbnail || basePost?.thumbnail || '',
+    category: meta.category ?? basePost?.category,
+    content,
+  }
 }
 
 // 특정 포스트 가져오기
