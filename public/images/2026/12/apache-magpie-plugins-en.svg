@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="plugins-title plugins-desc">
+  <title id="plugins-title">Modular plugin families: install only what you need</title>
+  <desc id="plugins-desc">Apache Magpie plugin structure with 4 base plugins and optional skill families</desc>
+  <defs>
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #172723; }
+      .subtitle { font-size: 10.6px; font-weight: 400; fill: #63706A; }
+      .panel-title { font-size: 12px; font-weight: 700; fill: #172723; }
+      .card-name { font-size: 11.2px; font-weight: 700; fill: #172723; }
+      .card-name-blue { font-size: 11.2px; font-weight: 700; fill: #004AAD; }
+      .card-desc { font-size: 8.8px; font-weight: 400; fill: #63706A; }
+      .plus-sign { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+      .footer-text { font-size: 10.8px; font-weight: 500; fill: #172723; }
+    </style>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="640" height="380" rx="16" fill="#FAFAF7" stroke="#E2E5DF" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="font-sans title">Modular plugin families: install only what you need</text>
+  <text x="32" y="57" class="font-sans subtitle">Installed skills use context on every turn (~0.2–2.0k tokens/family), so there is no "install all" bundle</text>
+
+  <!-- Left Panel: Base Set -->
+  <rect x="32" y="80" width="248" height="232" rx="12" fill="#F0F2ED" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="48" y="104" class="font-sans panel-title">Base set (always installed · 4)</text>
+
+  <!-- 4 Stacked Cards -->
+  <rect x="46" y="116" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="133" class="font-sans card-name">magpie-setup</text>
+  <text x="58" y="148" class="font-sans card-desc">Isolated runtime · install &amp; upgrade</text>
+
+  <rect x="46" y="164" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="181" class="font-sans card-name">magpie-vetted-ops</text>
+  <text x="58" y="196" class="font-sans card-desc">Vetted core operations</text>
+
+  <rect x="46" y="212" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="229" class="font-sans card-name">magpie-agent-guard</text>
+  <text x="58" y="244" class="font-sans card-desc">Deterministic shell command guard</text>
+
+  <rect x="46" y="260" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="58" y="277" class="font-sans card-name">magpie-utilities</text>
+  <text x="58" y="292" class="font-sans card-desc">Shared utilities · repo prep</text>
+
+  <!-- Center + Badge -->
+  <circle cx="306" cy="196" r="16" fill="#004AAD" />
+  <text x="306" y="202" text-anchor="middle" class="font-sans plus-sign">+</text>
+
+  <!-- Right Panel: Optional Families -->
+  <rect x="332" y="80" width="276" height="232" rx="12" fill="#FFFFFF" stroke="#9AA39D" stroke-width="1.2" stroke-dasharray="5 4" />
+  <text x="348" y="104" class="font-sans panel-title">Optional families (pick what you need)</text>
+
+  <!-- 2x3 Grid -->
+  <!-- Row 1 -->
+  <rect x="346" y="118" width="120" height="54" rx="8" fill="#E8F0FC" stroke="#004AAD" stroke-width="1.8" />
+  <text x="406" y="140" text-anchor="middle" class="font-sans card-name-blue">Pull requests</text>
+  <text x="406" y="157" text-anchor="middle" class="font-sans card-desc">Triage · review (example)</text>
+
+  <rect x="474" y="118" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="534" y="140" text-anchor="middle" class="font-sans card-name">Security reports</text>
+  <text x="534" y="157" text-anchor="middle" class="font-sans card-desc">16-step security · CVE</text>
+
+  <!-- Row 2 -->
+  <rect x="346" y="182" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="406" y="204" text-anchor="middle" class="font-sans card-name">Issues</text>
+  <text x="406" y="221" text-anchor="middle" class="font-sans card-desc">Triage · repro · fix</text>
+
+  <rect x="474" y="182" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="534" y="204" text-anchor="middle" class="font-sans card-name">Repo maintenance</text>
+  <text x="534" y="221" text-anchor="middle" class="font-sans card-desc">Workflows · vuln audits</text>
+
+  <!-- Row 3 -->
+  <rect x="346" y="246" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="406" y="268" text-anchor="middle" class="font-sans card-name">Local code review</text>
+  <text x="406" y="285" text-anchor="middle" class="font-sans card-desc">Self · multi-agent review</text>
+
+  <rect x="474" y="246" width="120" height="54" rx="8" fill="#FAFAF7" stroke="#D9DDD6" stroke-width="1" />
+  <text x="534" y="268" text-anchor="middle" class="font-sans card-name">Mentoring + 3 more</text>
+  <text x="534" y="285" text-anchor="middle" class="font-sans card-desc">Releases · Skill · Committer</text>
+
+  <!-- Footer Bar -->
+  <rect x="32" y="328" width="576" height="32" rx="8" fill="#F0F2ED" />
+  <text x="320" y="348" text-anchor="middle" class="font-sans footer-text">Vendor-neutral Markdown skills (skills/) · Commercial models &amp; local LLMs (Ollama · vLLM)</text>
+</svg>

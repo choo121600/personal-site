@@ -28,7 +28,7 @@ AI 에이전트를 쓸 때 보통 `AGENTS.md`나 `SKILL.md`에 지켜야 할 규
 2. 엔진 검사: `&&`나 파이프 같은 복합 명령을 shell 규칙대로 쪼갭니다. `ls`나 `pytest` 같은 일반 명령은 바로 통과시키고(Fast Path), `git`이나 `gh` 같은 감시 대상만 규칙을 확인합니다. 해석이 안 되는 명령은 그대로 막습니다.
 3. 결과 반환: 허용되면 그때 실제 shell 명령이 실행됩니다. 사람 확인이 필요한 경우(`ask`)는 터미널에 승인 프롬프트를 띄우고, 거부(`deny`)면 에이전트 형식에 맞춰 실행을 막습니다.
 
-Claude Code 기준으로는 이런 거부 응답이 돌아갑니다.
+Claude Code와 Codex 기준으로는 이런 거부 응답이 돌아갑니다(Codex는 훅에서 `ask`를 지원하지 않아 확인이 필요한 명령도 `deny`로 막습니다).
 
 ```json
 {
@@ -37,6 +37,15 @@ Claude Code 기준으로는 이런 거부 응답이 돌아갑니다.
     "permissionDecision": "deny",
     "permissionDecisionReason": "agent-guard[commit-trailer]: use Generated-by instead of Co-Authored-By ..."
   }
+}
+```
+
+반면 Antigravity는 더 짧은 JSON 형식을 쓰고, Kiro나 OpenCode 계열은 JSON 대신 `stderr`에 이유를 출력하고 `exit 2`로 막습니다.
+
+```json
+{
+  "decision": "deny",
+  "reason": "agent-guard[commit-trailer]: use Generated-by instead of Co-Authored-By ..."
 }
 ```
 

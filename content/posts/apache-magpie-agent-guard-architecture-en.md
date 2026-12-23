@@ -28,7 +28,7 @@ The flow has three steps:
 2. Engine inspects the command: It splits compound commands like `&&` and pipes using real shell rules. Ordinary commands like `ls` or `pytest` pass straight through on a Fast Path, while sensitive ones like `git` or `gh` run through the guard rules. Commands that can't be parsed are blocked instead of guessed.
 3. Verdict returned: On `allow`, the shell command finally runs. On `ask`, the user sees an approval prompt in the terminal. On `deny`, the command is blocked using the agent's own hook format.
 
-On Claude Code, a denied command looks like this:
+On Claude Code and Codex, a denied command looks like this (Codex hooks don't support `ask`, so commands that need confirmation also fall back to `deny`):
 
 ```json
 {
@@ -37,6 +37,15 @@ On Claude Code, a denied command looks like this:
     "permissionDecision": "deny",
     "permissionDecisionReason": "agent-guard[commit-trailer]: use Generated-by instead of Co-Authored-By ..."
   }
+}
+```
+
+Antigravity expects a shorter JSON payload instead, while agents like Kiro and OpenCode write the reason to `stderr` and exit with code `2`:
+
+```json
+{
+  "decision": "deny",
+  "reason": "agent-guard[commit-trailer]: use Generated-by instead of Co-Authored-By ..."
 }
 ```
 
