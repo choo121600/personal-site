@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="456" viewBox="0 0 640 456" role="img" aria-labelledby="guard-title guard-desc">
+  <title id="guard-title">Vendor neutrality enforced by architecture (agent-guard)</title>
+  <desc id="guard-desc">Splitting agent-guard into thin per-agent adapters and a single shared policy engine verified by CI parity tests</desc>
+  <defs>
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #172723; }
+      .subtitle { font-size: 11.5px; font-weight: 400; fill: #63706A; }
+      .harness-text { font-size: 11px; font-weight: 600; fill: #172723; }
+      .stage-title { font-size: 13.5px; font-weight: 700; fill: #172723; }
+      .stage-sub { font-size: 10.8px; font-weight: 400; fill: #63706A; }
+      .pill-text { font-size: 10.8px; font-weight: 600; fill: #172723; }
+      .engine-title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .engine-sub { font-size: 11.2px; font-weight: 400; fill: #DBEAFE; }
+      .chip-title { font-size: 11.8px; font-weight: 700; fill: #172723; }
+      .chip-sub { font-size: 10.2px; font-weight: 400; fill: #63706A; }
+      .arrow-label { font-size: 10.5px; font-weight: 700; fill: #004AAD; }
+      .badge-text { font-size: 10px; font-weight: 700; fill: #92400E; letter-spacing: 0.04em; }
+      .ci-text { font-size: 11.2px; font-weight: 600; fill: #172723; }
+    </style>
+    <marker id="down-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#63706A" />
+    </marker>
+    <marker id="right-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#63706A" />
+    </marker>
+    <marker id="down-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#004AAD" />
+    </marker>
+    <marker id="down-arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="640" height="456" rx="16" fill="#FAFAF7" stroke="#E2E5DF" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="font-sans title">Vendor neutrality enforced by architecture</text>
+  <text x="32" y="57" class="font-sans subtitle">Splitting agent-guard into a shared policy engine and thin per-agent adapters</text>
+
+  <!-- Tier 1: AI Agent Harnesses -->
+  <rect x="32" y="76" width="108" height="36" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="86" y="98" text-anchor="middle" class="font-sans harness-text">Claude Code</text>
+
+  <rect x="149" y="76" width="108" height="36" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="203" y="98" text-anchor="middle" class="font-sans harness-text">Codex</text>
+
+  <rect x="266" y="76" width="108" height="36" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="320" y="98" text-anchor="middle" class="font-sans harness-text">Antigravity</text>
+
+  <rect x="383" y="76" width="108" height="36" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="437" y="98" text-anchor="middle" class="font-sans harness-text">Copilot</text>
+
+  <rect x="500" y="76" width="108" height="36" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <text x="554" y="98" text-anchor="middle" class="font-sans harness-text">Kiro · Junie · more</text>
+
+  <!-- Arrows Tier 1 -> Tier 2 -->
+  <line x1="86" y1="112" x2="86" y2="128" stroke="#63706A" stroke-width="1.4" marker-end="url(#down-arrow)" />
+  <line x1="203" y1="112" x2="203" y2="128" stroke="#63706A" stroke-width="1.4" marker-end="url(#down-arrow)" />
+  <line x1="320" y1="112" x2="320" y2="128" stroke="#63706A" stroke-width="1.4" marker-end="url(#down-arrow)" />
+  <line x1="437" y1="112" x2="437" y2="128" stroke="#63706A" stroke-width="1.4" marker-end="url(#down-arrow)" />
+  <line x1="554" y1="112" x2="554" y2="128" stroke="#63706A" stroke-width="1.4" marker-end="url(#down-arrow)" />
+
+  <!-- Tier 2: Thin Per-Harness Adapters -->
+  <rect x="32" y="132" width="576" height="96" rx="12" fill="#F0F2ED" stroke="#172723" stroke-width="1.5" />
+  <text x="48" y="155" class="font-sans stage-title">Thin per-agent adapters (agent_guard/harnesses/*.py)</text>
+  <text x="48" y="173" class="font-sans stage-sub">Translate hook I/O only (~60 lines) · one adapter cannot alter another's verdicts</text>
+
+  <rect x="48" y="185" width="168" height="30" rx="7" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="132" y="204" text-anchor="middle" class="font-sans pill-text">Event → shell command</text>
+
+  <line x1="219" y1="200" x2="233" y2="200" stroke="#63706A" stroke-width="1.4" marker-end="url(#right-arrow)" />
+
+  <rect x="236" y="185" width="168" height="30" rx="7" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="320" y="204" text-anchor="middle" class="font-sans pill-text">Call shared evaluate()</text>
+
+  <line x1="407" y1="200" x2="421" y2="200" stroke="#63706A" stroke-width="1.4" marker-end="url(#right-arrow)" />
+
+  <rect x="424" y="185" width="168" height="30" rx="7" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
+  <text x="508" y="204" text-anchor="middle" class="font-sans pill-text">Format agent response</text>
+
+  <!-- Arrow Tier 2 -> Tier 3 -->
+  <line x1="320" y1="228" x2="320" y2="246" stroke="#004AAD" stroke-width="1.8" marker-end="url(#down-arrow-blue)" />
+  <text x="332" y="241" class="font-sans arrow-label">evaluate()</text>
+
+  <!-- Tier 3: Shared Policy Engine -->
+  <rect x="32" y="250" width="576" height="122" rx="12" fill="#004AAD" />
+  <text x="48" y="274" class="font-sans engine-title">Single shared policy engine (magpie-python -m agent_guard)</text>
+  <text x="48" y="293" class="font-sans engine-sub">Vendor-agnostic · every agent goes through the exact same security rules</text>
+
+  <rect x="48" y="308" width="174" height="48" rx="8" fill="#FFFFFF" />
+  <text x="135" y="328" text-anchor="middle" class="font-sans chip-title">Shell &amp; Git policy</text>
+  <text x="135" y="345" text-anchor="middle" class="font-sans chip-sub">Command parsing · commits</text>
+
+  <rect x="233" y="308" width="174" height="48" rx="8" fill="#FFFFFF" />
+  <text x="320" y="328" text-anchor="middle" class="font-sans chip-title">Embargo leak scrub</text>
+  <text x="320" y="345" text-anchor="middle" class="font-sans chip-sub">CVE rules · fail-closed</text>
+
+  <rect x="418" y="308" width="174" height="48" rx="8" fill="#FFFFFF" />
+  <text x="505" y="328" text-anchor="middle" class="font-sans chip-title">Private boundaries</text>
+  <text x="505" y="345" text-anchor="middle" class="font-sans chip-sub">Verified repos · no self-bypass</text>
+
+  <!-- Arrow Tier 3 -> Tier 4 -->
+  <line x1="320" y1="372" x2="320" y2="388" stroke="#D97706" stroke-width="1.6" marker-end="url(#down-arrow-amber)" />
+
+  <!-- Tier 4: CI Parity Verification -->
+  <rect x="32" y="392" width="576" height="44" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="48" y="404" width="76" height="20" rx="10" fill="#FDE68A" />
+  <text x="86" y="418" text-anchor="middle" class="font-sans badge-text">CI PARITY</text>
+  <text x="136" y="419" class="font-sans ci-text">Every adapter's verdicts pinned in CI · refactors cannot silently change behavior</text>
+</svg>

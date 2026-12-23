@@ -71,25 +71,9 @@ OS 샌드박스와는 역할이 다릅니다. 샌드박스는 명령이 실행�
 
 분리 직후 새 에이전트(Freehand, [#3014](https://github.com/apache/magpie/pull/3014))를 추가할 때는 29줄짜리 파일 하나로 끝났습니다. 이제 Claude Code도 여러 어댑터 중 하나가 됐고, 공통 엔진은 어떤 에이전트가 부르는지 신경 쓰지 않아도 됩니다.
 
-## 쪼개고 나니 보인 보안 구멍과 현실적인 타협
-
-구조를 나누고 나니 보안 유출을 막는 검사에서도 빈틈이 보였습니다([메일링 리스트 논의](https://lists.apache.org/thread.html/r5b7dpcrh3z1pyxc5rvcwz2kzo2qhmtf)). 아직 공개 전인 CVE ID나 `"security fix"` 같은 표현이 공개 커밋이나 PR, 댓글, 릴리스로 새 나가지 않게 막는 부분입니다.
-
-살펴보니 세 가지 문제가 있었습니다.
-
-- 전체 검사가 Claude Code에만 있었고, 다른 에이전트는 PR 제목과 본문만 검사하고 있었음
-- 예외로 넘길 비공개 저장소 목록을 에이전트가 직접 수정할 수 있는 파일에서 읽고 있었음
-- 실제 `bash`나 `zsh`와 명령 파싱이 미세하게 달라 빠져나가는 케이스가 있었음
-
-이 세 가지를 함께 고쳐 모든 에이전트에 같은 공통 가드를 적용했습니다. 읽을 수 없는 입력이 들어오면 통과시키지 않고 막도록(fail closed) 처리했습니다.
-
-이 과정에서 꽤 현실적인 피드백도 나왔습니다. Magpie의 보안 스킬 자체를 개발할 때 `"This PR adds better formatting for CVE export feature"` 같은 정상 PR 문구까지 금지어로 걸린다는 얘기였습니다.
-
-그래서 CVE ID나 `"security fix"` 같은 직접적인 표현은 계속 무조건 막기로 했습니다. 대신 `"advisory"`나 `"vulnerability"` 같은 일반 단어만 걸렸을 때는 거부 대신 사람에게 확인(`ask`)을 묻는 쪽으로 합의했습니다.
-
 ## 마무리
 
-벤더 중립성은 문서에 한 줄 적어 둔다고 지켜지지 않습니다. 이번 구조 개편과 공통 보안 가드 작업을 통해, Magpie는 어떤 에이전트를 쓰든 똑같은 보안 검사를 거치도록 코드 수준에서 벤더 중립을 이뤄냈습니다.
+벤더 중립성은 문서에 한 줄 적어 둔다고 지켜지지 않습니다. 이번 구조 개편을 통해 Magpie는 어떤 에이전트를 쓰든 똑같은 보안 검사를 거치도록 코드 수준에서 벤더 중립을 이뤄냈습니다.
 
 AI 에이전트가 아무리 좋아져도 눈앞의 작업에 집중하다 보면 규칙을 놓치는 일은 계속 생깁니다. 알아서 잘 지키겠지 하고 믿는 것보다, 못 넘어가게 코드로 막아 두는 쪽이 훨씬 마음이 편합니다. Magpie는 `agent-guard`와 OS 샌드박스, 사람 승인 게이트를 함께 묶어 에이전트를 믿고 쓸 수 있는 신뢰도를 계속 끌어올리고 있습니다.
 
@@ -98,4 +82,3 @@ AI 에이전트가 아무리 좋아져도 눈앞의 작업에 집중하다 보�
 - 저장소: [apache/magpie](https://github.com/apache/magpie)
 - 문서: [tools/agent-guard/README.md](https://github.com/apache/magpie/blob/main/tools/agent-guard/README.md)
 - `agent-guard` 구조 개편 논의: [lists.apache.org](https://lists.apache.org/thread.html/t213lkmbnxz5r4p8fon8ox93hmrrf3xh)
-- 공통 보안 유출 차단 가드 논의: [lists.apache.org](https://lists.apache.org/thread.html/r5b7dpcrh3z1pyxc5rvcwz2kzo2qhmtf)

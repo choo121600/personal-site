@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="516" viewBox="0 0 640 516" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">From pressing Enter to running shell commands: agent-guard</title>
+  <desc id="flow-desc">End-to-end flow from a user prompt through the PreToolUse hook, deterministic policy pipeline, and allow/ask/deny outcomes</desc>
+  <defs>
+    <style>
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 17.5px; font-weight: 700; fill: #172723; }
+      .subtitle { font-size: 11.2px; font-weight: 400; fill: #63706A; }
+      .badge-text { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
+      .step-title { font-size: 12.5px; font-weight: 700; fill: #172723; }
+      .step-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #4B5563; }
+      .arrow-label { font-size: 10.5px; font-weight: 600; fill: #63706A; }
+      .arrow-label-blue { font-size: 10.5px; font-weight: 700; fill: #004AAD; }
+      .engine-title { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+      .engine-sub { font-size: 10.8px; font-weight: 400; fill: #DBEAFE; }
+      .chip-title { font-size: 11.2px; font-weight: 700; fill: #172723; }
+      .chip-sub { font-size: 10px; font-weight: 400; fill: #63706A; }
+      .verdict-title { font-size: 13px; font-weight: 700; fill: #172723; }
+      .verdict-line { font-size: 10.5px; font-weight: 400; fill: #374151; }
+    </style>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#63706A" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#004AAD" />
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#FFFFFF" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#DC2626" />
+    </marker>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="640" height="516" rx="16" fill="#FAFAF7" stroke="#E2E5DF" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="font-sans title">From pressing Enter to running shell commands: agent-guard</text>
+  <text x="32" y="57" class="font-sans subtitle">A PreToolUse hook intercepts shell calls before execution and runs a deterministic pipeline</text>
+
+  <!-- STEP 1 -->
+  <rect x="32" y="74" width="576" height="48" rx="10" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
+  <rect x="44" y="88" width="54" height="20" rx="10" fill="#F0F2ED" />
+  <text x="71" y="102" text-anchor="middle" class="font-sans badge-text" fill="#172723">STEP 1</text>
+  <text x="110" y="96" class="font-sans step-title">User prompt → LLM generates a shell tool call</text>
+  <text x="110" y="112" class="step-code">e.g. Bash / run_command("git commit -m 'fix\n\nCo-Authored-By: ...'")</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="320" y1="122" x2="320" y2="140" stroke="#63706A" stroke-width="1.5" marker-end="url(#arrow-gray)" />
+  <text x="332" y="135" class="font-sans arrow-label">Intercepted before shell runs</text>
+
+  <!-- STEP 2 -->
+  <rect x="32" y="144" width="576" height="48" rx="10" fill="#F0F2ED" stroke="#172723" stroke-width="1.4" />
+  <rect x="44" y="158" width="54" height="20" rx="10" fill="#172723" />
+  <text x="71" y="172" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">STEP 2</text>
+  <text x="110" y="166" class="font-sans step-title">PreToolUse hook triggers → adapter parses stdin JSON</text>
+  <text x="110" y="182" class="step-code">magpie-python -m agent_guard [--claude | --codex | --kiro | ...]</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="320" y1="192" x2="320" y2="210" stroke="#004AAD" stroke-width="1.7" marker-end="url(#arrow-blue)" />
+  <text x="332" y="205" class="font-sans arrow-label-blue">evaluate(command, cwd, can_ask)</text>
+
+  <!-- STEP 3: Engine Pipeline -->
+  <rect x="32" y="214" width="576" height="132" rx="12" fill="#004AAD" />
+  <text x="48" y="238" class="font-sans engine-title">STEP 3 · agent-guard policy engine (dispatch + vetted_ops_ask)</text>
+  <text x="48" y="256" class="font-sans engine-sub">Python 3.14 stdlib only · ordinary commands pass in milliseconds via Fast Path</text>
+
+  <!-- Card A -->
+  <rect x="48" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
+  <text x="133" y="290" text-anchor="middle" class="font-sans chip-title">1. Split commands</text>
+  <text x="133" y="307" text-anchor="middle" class="font-sans chip-sub">&amp;&amp; · pipes · $(...) · bash -c</text>
+  <text x="133" y="322" text-anchor="middle" class="font-sans chip-sub">Fail-closed if unparsable</text>
+
+  <!-- White Arrow A -> B -->
+  <line x1="220" y1="301" x2="233" y2="301" stroke="#FFFFFF" stroke-width="1.5" marker-end="url(#arrow-white)" />
+
+  <!-- Card B -->
+  <rect x="235" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
+  <text x="320" y="290" text-anchor="middle" class="font-sans chip-title">2. Fast Path filter</text>
+  <text x="320" y="307" text-anchor="middle" class="font-sans chip-sub">ls · pytest and ordinary</text>
+  <text x="320" y="322" text-anchor="middle" class="font-sans chip-sub">commands pass immediately</text>
+
+  <!-- White Arrow B -> C -->
+  <line x1="407" y1="301" x2="420" y2="301" stroke="#FFFFFF" stroke-width="1.5" marker-end="url(#arrow-white)" />
+
+  <!-- Card C -->
+  <rect x="422" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
+  <text x="507" y="290" text-anchor="middle" class="font-sans chip-title">3. Built-in + skill guards</text>
+  <text x="507" y="307" text-anchor="middle" class="font-sans chip-sub">commit · push · cloud-cli</text>
+  <text x="507" y="322" text-anchor="middle" class="font-sans chip-sub">mention · mark-ready · CVE</text>
+
+  <!-- Branch Arrows 3 -> 4 -->
+  <line x1="124" y1="346" x2="124" y2="372" stroke="#059669" stroke-width="1.7" marker-end="url(#arrow-green)" />
+  <line x1="320" y1="346" x2="320" y2="372" stroke="#D97706" stroke-width="1.7" marker-end="url(#arrow-amber)" />
+  <line x1="516" y1="346" x2="516" y2="372" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arrow-red)" />
+
+  <!-- STEP 4: Verdict Cards -->
+  <!-- ALLOW -->
+  <rect x="32" y="376" width="184" height="114" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" />
+  <rect x="46" y="390" width="54" height="20" rx="10" fill="#059669" />
+  <text x="73" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">ALLOW</text>
+  <text x="46" y="428" class="font-sans verdict-title">Run shell command</text>
+  <text x="46" y="447" class="font-sans verdict-line">Returns exit 0 / no output</text>
+  <text x="46" y="463" class="font-sans verdict-line">Executes inside the</text>
+  <text x="46" y="479" class="font-sans verdict-line">OS sandbox</text>
+
+  <!-- ASK -->
+  <rect x="228" y="376" width="184" height="114" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+  <rect x="242" y="390" width="44" height="20" rx="10" fill="#D97706" />
+  <text x="264" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">ASK</text>
+  <text x="242" y="428" class="font-sans verdict-title">Ask the human</text>
+  <text x="242" y="447" class="font-sans verdict-line">Shows approval prompt</text>
+  <text x="242" y="463" class="font-sans verdict-line">Unsupported agents deny</text>
+  <text x="242" y="479" class="font-sans verdict-line">with override env var</text>
+
+  <!-- DENY -->
+  <rect x="424" y="376" width="184" height="114" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" />
+  <rect x="438" y="390" width="48" height="20" rx="10" fill="#DC2626" />
+  <text x="462" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">DENY</text>
+  <text x="438" y="428" class="font-sans verdict-title">Block and retry</text>
+  <text x="438" y="447" class="font-sans verdict-line">Returns JSON deny / exit 2</text>
+  <text x="438" y="463" class="font-sans verdict-line">Shell command never runs</text>
+  <text x="438" y="479" class="font-sans verdict-line">Reason + fix → LLM retry</text>
+</svg>
