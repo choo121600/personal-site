@@ -58,7 +58,7 @@
 
   <rect x="418" y="198" width="174" height="42" rx="8" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
   <text x="505" y="216" text-anchor="middle" class="font-sans chip-title">가드</text>
-  <text x="505" y="232" text-anchor="middle" class="font-sans chip-sub">셸 명령 결정론적 검사</text>
+  <text x="505" y="232" text-anchor="middle" class="font-sans chip-sub">shell 명령 결정론적 검사</text>
 
   <!-- Bottom Strip inside Tier 2 -->
   <rect x="48" y="248" width="544" height="26" rx="6" fill="#E4E8DF" />

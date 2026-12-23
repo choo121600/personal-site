@@ -70,7 +70,7 @@
   <text x="48" y="173" class="font-sans stage-sub">이벤트 형식만 번역 (~60줄) · 한 하네스 수정이 다른 하네스 판정에 영향 없음</text>
 
   <rect x="48" y="185" width="168" height="30" rx="7" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1" />
-  <text x="132" y="204" text-anchor="middle" class="font-sans pill-text">이벤트 → 셸 명령 추출</text>
+  <text x="132" y="204" text-anchor="middle" class="font-sans pill-text">이벤트 → shell 명령 추출</text>
 
   <line x1="219" y1="200" x2="233" y2="200" stroke="#63706A" stroke-width="1.4" marker-end="url(#right-arrow)" />
 
@@ -92,7 +92,7 @@
   <text x="48" y="293" class="font-sans engine-sub">벤더 비종속 · 어떤 에이전트를 쓰든 똑같은 규칙과 보안 경계를 공유</text>
 
   <rect x="48" y="308" width="174" height="48" rx="8" fill="#FFFFFF" />
-  <text x="135" y="328" text-anchor="middle" class="font-sans chip-title">셸 · Git 정책</text>
+  <text x="135" y="328" text-anchor="middle" class="font-sans chip-title">Shell · Git 정책</text>
   <text x="135" y="345" text-anchor="middle" class="font-sans chip-sub">명령 파싱 · 커밋 규칙</text>
 
   <rect x="233" y="308" width="174" height="48" rx="8" fill="#FFFFFF" />

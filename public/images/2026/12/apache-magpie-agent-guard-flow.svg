@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="516" viewBox="0 0 640 516" role="img" aria-labelledby="flow-title flow-desc">
-  <title id="flow-title">프롬프트 엔터부터 셸 실행까지: agent-guard 동작 원리</title>
+  <title id="flow-title">프롬프트 엔터부터 shell 실행까지: agent-guard 동작 원리</title>
   <desc id="flow-desc">사용자 프롬프트 입력부터 PreToolUse 훅 가로채기, agent-guard 정책 엔진 파이프라인, 허용/확인 요청/거부 분기까지의 전체 흐름도</desc>
   <defs>
     <style>
@@ -45,19 +45,19 @@
   <rect x="0" y="0" width="640" height="516" rx="16" fill="#FAFAF7" stroke="#E2E5DF" stroke-width="1" />
 
   <!-- Header -->
-  <text x="32" y="38" class="font-sans title">프롬프트 엔터부터 셸 실행까지: agent-guard 동작 원리</text>
-  <text x="32" y="57" class="font-sans subtitle">실제 셸이 돌기 직전 PreToolUse 훅이 명령을 가로채고, 결정론적 파이프라인으로 실행 여부를 판정합니다</text>
+  <text x="32" y="38" class="font-sans title">프롬프트 엔터부터 shell 실행까지: agent-guard 동작 원리</text>
+  <text x="32" y="57" class="font-sans subtitle">실제 shell이 돌기 직전 PreToolUse 훅이 명령을 가로채고, 결정론적 파이프라인으로 실행 여부를 판정합니다</text>
 
   <!-- STEP 1 -->
   <rect x="32" y="74" width="576" height="48" rx="10" fill="#FFFFFF" stroke="#D9DDD6" stroke-width="1.2" />
   <rect x="44" y="88" width="54" height="20" rx="10" fill="#F0F2ED" />
   <text x="71" y="102" text-anchor="middle" class="font-sans badge-text" fill="#172723">STEP 1</text>
-  <text x="110" y="96" class="font-sans step-title">사용자 프롬프트 입력 → LLM이 셸 도구 호출 생성</text>
+  <text x="110" y="96" class="font-sans step-title">사용자 프롬프트 입력 → LLM이 shell 도구 호출 생성</text>
   <text x="110" y="112" class="step-code">예: Bash / run_command("git commit -m 'fix\n\nCo-Authored-By: ...'")</text>
 
   <!-- Arrow 1 -> 2 -->
   <line x1="320" y1="122" x2="320" y2="140" stroke="#63706A" stroke-width="1.5" marker-end="url(#arrow-gray)" />
-  <text x="332" y="135" class="font-sans arrow-label">실제 셸 실행 직전 가로채기</text>
+  <text x="332" y="135" class="font-sans arrow-label">실제 shell 실행 직전 가로채기</text>
 
   <!-- STEP 2 -->
   <rect x="32" y="144" width="576" height="48" rx="10" fill="#F0F2ED" stroke="#172723" stroke-width="1.4" />
@@ -77,7 +77,7 @@
 
   <!-- Card A -->
   <rect x="48" y="270" width="170" height="62" rx="8" fill="#FFFFFF" />
-  <text x="133" y="290" text-anchor="middle" class="font-sans chip-title">① 셸 명령 분해</text>
+  <text x="133" y="290" text-anchor="middle" class="font-sans chip-title">① shell 명령 분해</text>
   <text x="133" y="307" text-anchor="middle" class="font-sans chip-sub">&amp;&amp; · 파이프 · $(...) · bash -c</text>
   <text x="133" y="322" text-anchor="middle" class="font-sans chip-sub">파싱 불가 시 fail-closed</text>
 
@@ -109,7 +109,7 @@
   <rect x="32" y="376" width="184" height="114" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" />
   <rect x="46" y="390" width="54" height="20" rx="10" fill="#059669" />
   <text x="73" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">ALLOW</text>
-  <text x="46" y="428" class="font-sans verdict-title">셸 명령 실행</text>
+  <text x="46" y="428" class="font-sans verdict-title">shell 명령 실행</text>
   <text x="46" y="447" class="font-sans verdict-line">exit 0 / 무출력 반환</text>
   <text x="46" y="463" class="font-sans verdict-line">OS 샌드박스 안에서</text>
   <text x="46" y="479" class="font-sans verdict-line">실제 명령 실행</text>
@@ -129,6 +129,6 @@
   <text x="462" y="404" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">DENY</text>
   <text x="438" y="428" class="font-sans verdict-title">실행 차단 · 재시도</text>
   <text x="438" y="447" class="font-sans verdict-line">JSON deny / exit 2 반환</text>
-  <text x="438" y="463" class="font-sans verdict-line">셸은 단 한 번도 안 돔</text>
+  <text x="438" y="463" class="font-sans verdict-line">shell은 단 한 번도 안 돔</text>
   <text x="438" y="479" class="font-sans verdict-line">이유+수정법 → LLM 피드백</text>
 </svg>
