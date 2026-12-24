@@ -80,6 +80,8 @@ Looking back, not trusting AI from the start actually helped shape this tool. Af
 
 That is why Magpie has no autonomous mode. Agents draft comments, emails, labels, and PRs, and a human always reviews and approves before anything gets posted or changed. It is the same reason we confine agents inside a sandbox, a clean environment, and command guards before they read sensitive data.
 
+When a long discussion about AI coding policy came up on the Apache Airflow `dev@` mailing list in June 2026, I shared a [similar point](https://lists.apache.org/thread/2kmrrct5zwkps4xhok0ffvvf3hvv5npm): flat bans, trying to detect AI usage, and mandating AI all miss the point. What actually needs protecting is accountability, context, and meaningful human participation. That is the exact same reason Magpie holds the line on "agents draft, humans decide and publish."
+
 ![Apache Magpie architecture with isolated input, Markdown skill drafts, and human approval gate](/images/2026/12/apache-magpie-architecture-en.svg)
 
 ### Enforcing boundaries in structure
