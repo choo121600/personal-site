@@ -106,6 +106,8 @@ In that thread, I quoted a line from an Open Source Summit Japan keynote that st
 
 > "Code is cheap. Consensus and trust are expensive."
 
+![Jim Zemlin's keynote at Open Source Summit Japan 2026: "Code is cheap. Consensus and trust are expensive."](/images/2026/12/ossj2026-day1-02.jpg)
+
 As opening a small draft PR gets cheaper, the value of a community that reviews real diffs, builds consensus, and earns trust only grows. In a world flooded with thousands of marketplace skills, Jarek made the same point: the real value of Magpie is 'Apache' Magpie, living up to "Community over code."
 
 ### ASF RAI and a wish for real vendor neutrality

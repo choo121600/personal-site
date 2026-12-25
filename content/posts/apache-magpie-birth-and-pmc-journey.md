@@ -107,6 +107,8 @@ AI 코딩 에이전트가 아무리 똑똑해져도 눈앞의 문제에 집중�
 > "Code is cheap. Consensus and trust are expensive."  
 > 코드는 싸졌다. 합의와 신뢰는 여전히 비싸다.
 
+![Open Source Summit Japan 2026 Jim Zemlin 키노트 — Code is cheap. Consensus and trust are expensive.](/images/2026/12/ossj2026-day1-02.jpg)
+
 작은 초안 PR을 여는 비용이 싸졌을수록, 실제 diff를 놓고 합의하고 신뢰를 쌓아 가는 커뮤니티의 가치가 더 커지는 것 같습니다. 수천 개의 마켓플레이스 스킬이 넘쳐나는 시대에 Magpie의 진짜 의미가 'Apache' Magpie, 즉 'Community over code'에 있다는 데 Jarek도 같은 이야기를 하더라고요.
 
 ### ASF RAI와 벤더 중립성에 대한 바람
