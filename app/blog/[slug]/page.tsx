@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getPostBySlug, getAllPosts, getPostTranslation } from '@/lib/posts'
 import { BlogPostView } from '@/components/BlogPostView'
 import { expandMapLinks } from '@/lib/map-links'
+import { getLocale } from '@/lib/locale'
 import type { Metadata } from 'next'
 
 interface PageProps {
@@ -33,9 +34,19 @@ export async function generateMetadata({
     }
   }
 
+  const locale = await getLocale()
+  const active =
+    (locale === 'en' ? getPostTranslation(baseSlug, 'en') : null) ?? post
+
   return {
-    title: post.title,
-    description: post.description || '',
+    title: active.title,
+    description: active.description || '',
+    openGraph: {
+      title: active.title,
+      description: active.description || '',
+      type: 'article',
+      images: active.thumbnail ? [active.thumbnail] : undefined,
+    },
   }
 }
 

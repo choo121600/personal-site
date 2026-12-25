@@ -8,9 +8,11 @@ thumbnail: /images/2026/12/apache-magpie-og.png
 category: dev
 ---
 
+![Official Apache Magpie artwork](/images/2026/12/apache-magpie-og.png)
+
 It was December 2025, exactly a year ago. After spending my spare time reviewing PRs and building the community, I was fortunate enough to become the first Apache Airflow committer from Korea.
 
-In my retrospective post back then, I wrote:
+In [my retrospective post](/blog/apache-airflow-first-korean-committer-journey) back then, I wrote:
 
 > My goal was clear: save reviewers' time.
 
@@ -42,7 +44,7 @@ Do we sit back and watch, or do we try to build an answer? Banning AI isn't goin
 
 So our answer was straightforward: put the same level of tooling in maintainers' hands.
 
-Airflow PMC member Jarek Potiuk describes this approach with an old idiom meaning "use one to counter the other." Back in early 2025, when mysterious AI-generated issues started showing up in Airflow, he wrote "[Let the AI fight with each other :)](https://lists.apache.org/thread/46g6ws41kss6pt0t16kjmrkgj5ng0brh)" and pointed out the need for open-source-friendly AI tools.
+Airflow PMC member Jarek Potiuk calls this approach "fighting fire with fire." Back in early 2025, when mysterious AI-generated issues started showing up in Airflow, he wrote "[Let the AI fight with each other :)](https://lists.apache.org/thread/46g6ws41kss6pt0t16kjmrkgj5ng0brh)" and pointed out the need for open-source-friendly AI tools.
 
 We didn't start with a grand solution. Instead of giving up or blindly accepting the flood, we started solving the problems right in front of us. In March 2026, I joined in with small pieces inside Airflow, like maintaining agent instruction files and automating PR triage.
 
@@ -66,7 +68,7 @@ I had no reason to hesitate. It looked fun, and I was confident this was the dir
 
 After that, everything moved fast. Following trademark review, we landed on the name Magpie. On June 17, 2026, the ASF Board resolved to make it a Top-Level Project directly. On June 27, the repository moved to `apache/magpie`.
 
-![Timeline from Apache Airflow to Apache Magpie Top-Level Project in 2026](/images/2026/12/apache-magpie-timeline-en.svg)
+![Timeline from Apache Airflow to Apache Magpie Top-Level Project in 2026](/images/2026/12/apache-magpie-timeline-en.png)
 
 Seeing how quickly it moved told me the ASF also saw maintainer burnout and review bottlenecks in the AI era as urgent problems. And just as we discussed from the very beginning, this isn't meant to stay inside Apache. It's built for the wider open-source ecosystem too.
 
@@ -82,13 +84,15 @@ That is why Magpie has no autonomous mode. Agents draft comments, emails, labels
 
 When a long discussion about AI coding policy came up on the Apache Airflow `dev@` mailing list in June 2026, I shared a [similar point](https://lists.apache.org/thread/2kmrrct5zwkps4xhok0ffvvf3hvv5npm): flat bans, trying to detect AI usage, and mandating AI all miss the point. What actually needs protecting is accountability, context, and meaningful human participation. That is the exact same reason Magpie holds the line on "agents draft, humans decide and publish."
 
-![Apache Magpie architecture with isolated input, Markdown skill drafts, and human approval gate](/images/2026/12/apache-magpie-architecture-en.svg)
+![Apache Magpie architecture with isolated input, Markdown skill drafts, and human approval gate](/images/2026/12/apache-magpie-architecture-en.png)
 
 ### Enforcing boundaries in structure
 
-Good principles written in a doc don't enforce themselves. So we have been cleaning up tool-specific skill paths, tightening token budgets, and refactoring our core security hook (`agent-guard`) into a shared policy engine with thin per-agent adapters. That way every agent goes through the same security checks, like blocking embargoed CVE leaks, with CI parity tests preventing behavior from drifting.
+Good principles written in a doc don't enforce themselves. So we have been cleaning up tool-specific skill paths, tightening token budgets, and refactoring our core security hook (`agent-guard`).
 
-![agent-guard architecture split into thin per-agent adapters and a single shared policy engine](/images/2026/12/apache-magpie-agent-guard-en.svg)
+`agent-guard` originally started as a single file for Claude Code. Over time, it grew to roughly 5,800 lines across 10+ agents, mixing policy logic with per-agent input/output formatting. We split it into a single shared policy engine and thin per-agent adapters under `harnesses/*.py`, pinning every agent's verdicts with CI parity tests so behavior cannot silently drift. Right after the split, adding a new agent took just one 29-line file. ([I wrote a separate deep dive on how agent-guard works and how we split it](/blog/apache-magpie-agent-guard-architecture).)
+
+![agent-guard architecture split into thin per-agent adapters and a single shared policy engine](/images/2026/12/apache-magpie-agent-guard-en.png)
 
 Even smart coding agents miss overall boundaries when they focus on fixing one issue in front of them. Working on Magpie made it clear to me how much software engineering is shifting toward designing deterministic checks that keep agents inside safe boundaries.
 
@@ -96,7 +100,7 @@ Whenever a change touches security boundaries or workflows, we don't quietly mer
 
 ### Code is cheap. Consensus and trust are expensive.
 
-A recent mailing list discussion with contributors who use other agents really stuck with me. Each agent requires its own paid plan and changes every week, so it is hard for one person to test every harness every day. Real vendor neutrality only holds when people who use each tool daily step in and fix the gaps. Right now, Anthropic is the only AI provider sponsoring ASF, so early design naturally leaned toward Claude Code.
+A recent mailing list discussion with contributors who use other agents really stuck with me. Each agent requires its own paid plan and changes every week, so it is hard for one person to test every harness every day. Real vendor neutrality only holds when people who use each tool daily step in and fix the gaps. Right now, Anthropic is the only AI provider directly sponsoring agent credits for ASF maintainers, so early design naturally leaned toward Claude Code.
 
 In that thread, I quoted a line from an Open Source Summit Japan keynote that stayed with me:
 
@@ -129,3 +133,34 @@ When AI first appeared, I wasn't a big fan of it. Now I use it a lot, and I'm ge
 Even so, when a change is already here, I think it makes more sense to step inside and help steer it rather than avoid it. It may not be the only answer, but because it is being built by people dealing with the problem firsthand, I think it's a pretty meaningful one.
 
 I'm curious to see how far this effort will go by this time next year.
+
+---
+
+## Try Apache Magpie
+
+Magpie ships as modular skill families rather than an "install everything" bundle. That way, unused skills don't sit in context on every turn and burn tokens you don't need to spend.
+
+On Claude Code, install the four base packages and add only the families you want:
+
+```text
+/plugin marketplace add apache/magpie
+/plugin install magpie-setup@apache-magpie
+/plugin install magpie-vetted-ops@apache-magpie
+/plugin install magpie-agent-guard@apache-magpie
+/plugin install magpie-utilities@apache-magpie
+/plugin install magpie-pr-management@apache-magpie   # add only the families you need
+```
+
+Once installed, talk to your agent the way you normally do:
+
+```text
+> review PR #5193
+> triage open PRs
+> /magpie-setup:setup adopt
+```
+
+Install guides for Codex, VS Code/Copilot, Antigravity, Pi, and Goose are in the [Quick start](https://github.com/apache/magpie/blob/main/docs/quick-start.md) guide.
+
+- Website: [magpie.apache.org](https://magpie.apache.org)
+- GitHub: [apache/magpie](https://github.com/apache/magpie)
+- Mailing list: `dev@magpie.apache.org`

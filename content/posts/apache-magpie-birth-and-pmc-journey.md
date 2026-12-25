@@ -8,9 +8,11 @@ thumbnail: /images/2026/12/apache-magpie-og.png
 category: dev
 ---
 
+![Apache Magpie 공식 대표 이미지](/images/2026/12/apache-magpie-og.png)
+
 딱 1년 전, 2025년 12월이었습니다. 자투리 시간마다 PR을 리뷰하고 커뮤니티를 꾸리며 지내다, 운 좋게 한국에서 첫 번째 Apache Airflow 커미터가 되었습니다.
 
-당시 회고글에 저는 이렇게 적었습니다.
+[당시 회고글](/blog/apache-airflow-first-korean-committer-journey)에 저는 이렇게 적었습니다.
 
 > 저의 목표는 명확했습니다. 리뷰어들의 시간을 아껴드리는 것.
 
@@ -86,7 +88,9 @@ Magpie를 간단히 설명하면, 메인테이너가 이미 쓰고 있는 AI 에
 
 ### 구조로 지키는 경계
 
-문서에 좋은 원칙을 한 줄 적어 둔다고 저절로 지켜지지는 않더라고요. 그래서 특정 도구에 묶여 있던 스킬 경로를 정리하고 토큰 예산을 줄이는 일부터, 핵심 보안 훅(`agent-guard`)을 공통 정책 엔진과 에이전트별 얇은 어댑터로 분리하는 구조 개편까지 꾸준히 손보고 있습니다. 어떤 에이전트를 쓰든 엠바고 정보 유출 차단 같은 보안 경계를 똑같이 적용받도록 하고, CI 패리티 테스트로 그 경계가 몰래 무너지지 않게 막는 식입니다.
+문서에 좋은 원칙을 한 줄 적어 둔다고 저절로 지켜지지는 않더라고요. 그래서 특정 도구에 묶여 있던 스킬 경로를 정리하고 토큰 예산을 줄이는 일부터, 핵심 보안 훅(`agent-guard`)의 구조 개편까지 꾸준히 손보고 있습니다.
+
+`agent-guard`는 원래 Claude Code용 단일 파일로 시작했습니다. 이후 지원하는 에이전트가 10개 넘게 늘면서 정책 코드와 에이전트별 입출력 포맷 코드가 한데 섞여 약 5,800줄까지 커졌습니다. 이걸 단일 공통 정책 엔진과 에이전트별 얇은 어댑터(`harnesses/*.py`)로 분리하고, CI 패리티 테스트로 모든 에이전트의 판정을 고정해 동작이 몰래 바뀌지 않게 묶어 두었습니다. 분리 직후 새 에이전트를 추가할 때는 29줄짜리 파일 하나로 끝났습니다. ([agent-guard의 동작 원리와 분리 과정은 별도 글로 정리해 두었습니다](/blog/apache-magpie-agent-guard-architecture).)
 
 ![에이전트별 얇은 어댑터와 단일 공통 정책 엔진으로 분리한 agent-guard 구조](/images/2026/12/apache-magpie-agent-guard.svg)
 
@@ -96,7 +100,7 @@ AI 코딩 에이전트가 아무리 똑똑해져도 눈앞의 문제에 집중�
 
 ### 코드는 싸졌지만, 합의와 신뢰는 비싸다
 
-최근 메일링 리스트에서 다른 에이전트를 주로 쓰는 기여자들과 이야기를 나누며 크게 공감한 부분이 있습니다. 에이전트마다 유료 플랜도 다르고 매주 빠르게 바뀌다 보니 한 사람이 모든 하네스를 매일 검증하기는 어렵습니다. 각 도구를 매일 쓰는 기여자들이 직접 부딪히며 고쳐 나가야 진짜 벤더 중립성이 지켜집니다. 현재는 AI 프로바이더 중에서는 Anthropic에서만 ASF를 지원하고 있어서 Claude Code 중심으로 설계될 수밖에 없었습니다.
+최근 메일링 리스트에서 다른 에이전트를 주로 쓰는 기여자들과 이야기를 나누며 크게 공감한 부분이 있습니다. 에이전트마다 유료 플랜도 다르고 매주 빠르게 바뀌다 보니 한 사람이 모든 하네스를 매일 검증하기는 어렵습니다. 각 도구를 매일 쓰는 기여자들이 직접 부딪히며 고쳐 나가야 진짜 벤더 중립성이 지켜집니다. 현재는 AI 프로바이더 중 Anthropic만 ASF 메인테이너들에게 에이전트 크레딧을 직접 지원하고 있어서 Claude Code 중심으로 설계될 수밖에 없었습니다.
 
 그 대화에서 저는 Open Source Summit Japan 키노트에서 오래 남았던 문장을 인용했습니다.
 
@@ -130,3 +134,34 @@ AI가 처음 나왔을 때만 해도 저는 이 기술을 별로 좋아하지 �
 그래도 이미 온 변화라면 피하기보다 안에서 직접 부딪히며 방향을 잡는 게 맞다고 봅니다. 유일한 정답은 아니더라도, 현장에서 문제를 겪고 있는 사람들이 함께 만들고 있는 만큼 꽤 의미 있는 답이 될 거라고 생각합니다.
 
 내년 이맘때쯤에는 이 시도가 어디까지 와 있을지, 저도 꽤 기대가 됩니다.
+
+---
+
+## Apache Magpie 시작하기
+
+Magpie는 "전부 설치" 묶음이 아니라 필요한 영역만 골라 쓰는 모듈형 스킬 패밀리로 제공됩니다. 쓰지 않는 스킬까지 매 턴 컨텍스트에 올라와 불필요한 토큰을 태우지 않도록 하기 위해서입니다.
+
+Claude Code에서는 기본 패키지 네 개를 설치한 뒤 필요한 패밀리만 골라 붙이면 됩니다.
+
+```text
+/plugin marketplace add apache/magpie
+/plugin install magpie-setup@apache-magpie
+/plugin install magpie-vetted-ops@apache-magpie
+/plugin install magpie-agent-guard@apache-magpie
+/plugin install magpie-utilities@apache-magpie
+/plugin install magpie-pr-management@apache-magpie   # 필요한 패밀리만 추가
+```
+
+설치한 뒤에는 평소 에이전트에게 말을 건네듯 바로 써 볼 수 있습니다.
+
+```text
+> review PR #5193
+> triage open PRs
+> /magpie-setup:setup adopt
+```
+
+Codex, VS Code/Copilot, Antigravity, Pi, Goose 환경의 설치 방법은 [Quick start](https://github.com/apache/magpie/blob/main/docs/quick-start.md) 문서에 정리되어 있습니다.
+
+- 웹사이트: [magpie.apache.org](https://magpie.apache.org)
+- GitHub: [apache/magpie](https://github.com/apache/magpie)
+- 메일링 리스트: `dev@magpie.apache.org`
